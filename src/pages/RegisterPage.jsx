@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-// IMPORT FILE API.JS
-import api from '../api'; 
+// IMPORT FILE API.JS (Sudah disesuaikan dengan folder src/api/api.js)
+import api from '../api/api'; 
 
 const RegisterPage = () => {
   const navigate = useNavigate();

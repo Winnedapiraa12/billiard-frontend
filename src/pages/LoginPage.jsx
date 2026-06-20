@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-// IMPORT FILE API.JS YANG SUDAH DIBUAT (BUKAN AXIOS LANGSUNG)
-import api from '../api'; 
+// IMPORT FILE API.JS (Sudah disesuaikan dengan folder src/api/api.js)
+import api from '../api/api'; 
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ const LoginPage = () => {
     // =================================================================
 
     try {
-      // MENGGUNAKAN IMPORT "api" (Agar otomatis pakai import.meta.env.VITE_API_URL)
+      // MENGGUNAKAN IMPORT "api" BUKAN AXIOS LOKAL
       const response = await api.post('/auth/login', {
         email,
         password
