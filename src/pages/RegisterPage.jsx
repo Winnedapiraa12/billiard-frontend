@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
+// IMPORT FILE API.JS
+import api from '../api'; 
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -69,7 +70,8 @@ const RegisterPage = () => {
 
     setIsLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/auth/register', {
+      // MENGGUNAKAN IMPORT "api" BUKAN AXIOS LOKAL
+      await api.post('/auth/register', {
         nama: `${namaDepan} ${namaBelakang}`,
         email,
         password

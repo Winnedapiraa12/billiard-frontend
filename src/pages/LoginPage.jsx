@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
+// IMPORT FILE API.JS YANG SUDAH DIBUAT (BUKAN AXIOS LANGSUNG)
+import api from '../api'; 
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -56,8 +57,8 @@ const LoginPage = () => {
     // =================================================================
 
     try {
-      // Ganti URL dengan endpoint API backend Anda
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
+      // MENGGUNAKAN IMPORT "api" (Agar otomatis pakai import.meta.env.VITE_API_URL)
+      const response = await api.post('/auth/login', {
         email,
         password
       });
